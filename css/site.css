@@ -526,3 +526,19 @@ html[data-theme="editorial"] .menu__nav a:hover,html[data-theme="editorial"] .me
 /* v20 RL in-between videos */
 .case__media video{display:block;width:100%;height:auto;background:transparent}
 .case__sec--cont{padding-top:0}
+
+/* v21 intro overlap fix: #intro ("The short version") desktop panel laid out as a grid instead of absolute positions.
+   --u inside the panel also respects viewport height (design reference 144u x 81u), so wide, short windows scale the section down instead of colliding. */
+.ch1{--vh:100vh}
+@supports (height:100dvh){.ch1{--vh:100dvh}}
+@media (min-width:768px){
+  .ch1{--u:min(calc(100vw / 144),calc(var(--vh) / 81));display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u) * 24.6) calc(var(--u) * 36.8);grid-template-rows:auto minmax(0,1fr) auto;column-gap:0;row-gap:calc(var(--u) * 1.5);padding:var(--vg) var(--gx) var(--vg) calc(var(--rail) + var(--gx))}
+  .ch1 .chapter{--u:calc(100vw / 144);position:static;grid-column:1;grid-row:1;align-self:start;justify-self:start}
+  .ch1__intro{position:static;grid-column:2 / 4;grid-row:1;align-self:start;width:auto}
+  .ch1__portrait{position:static;grid-column:3;grid-row:3;align-self:end;justify-self:end;height:min(calc(var(--u) * 46),66vh);width:auto;max-width:none;aspect-ratio:4/5;margin:0 0 calc(var(--vg) * -1)}
+  .ch1__quote{position:static;grid-column:2;grid-row:3;align-self:start;justify-self:start;width:auto;max-width:calc(var(--u) * 24.6 - 1em);margin:0}
+  .ch1__more{position:static;grid-column:2;grid-row:3;align-self:end;justify-self:start;margin:0}
+  .ch1__nums{position:static;grid-column:1;grid-row:3;align-self:end;justify-self:start;width:calc(var(--u) * 50);max-width:100%}
+}
+/* mobile: portrait no longer pulled down over the quote */
+@media (max-width:767px){.ch1__portrait{margin-bottom:0}}
