@@ -538,7 +538,7 @@ html[data-theme="editorial"] .menu__nav a:hover,html[data-theme="editorial"] .me
   .ch1__portrait{position:static;grid-column:3;grid-row:3;align-self:end;justify-self:end;height:min(calc(var(--u) * 46),66vh);width:auto;max-width:none;aspect-ratio:4/5;margin:0 0 calc(var(--vg) * -1)}
   .ch1__quote{position:static;grid-column:2;grid-row:3;align-self:start;justify-self:start;width:auto;max-width:calc(var(--u) * 24.6 - 1em);margin:0}
   .ch1__more{position:static;grid-column:2;grid-row:3;align-self:end;justify-self:start;margin:0}
-  .ch1__nums{position:static;grid-column:1;grid-row:3;align-self:end;justify-self:start;width:calc(var(--u) * 50);max-width:100%}
+  .ch1__nums{position:static;grid-column:1;grid-row:1 / -1;align-self:end;justify-self:start;width:calc(var(--u) * 50);max-width:100%}
 }
 /* mobile: portrait no longer pulled down over the quote */
 @media (max-width:767px){.ch1__portrait{margin-bottom:0}}
